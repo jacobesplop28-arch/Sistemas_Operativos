@@ -1,4 +1,3 @@
-
 #include "PantallaCaca.h"
 #include <caca.h>
 #include <vector>
@@ -9,16 +8,13 @@ static void dibujarCentrado(caca_canvas_t* cv, const std::vector<std::string>& l
     int anchoLienzo = caca_get_canvas_width(cv);
     int altoLienzo  = caca_get_canvas_height(cv);
 
-    // Calcular ancho maximo de las lineas
     int anchoMax = 0;
     for (const auto& l : lineas) {
-        int w = caca_utf8_to_utf32(l.c_str(), nullptr); // cuenta caracteres UTF-8
+        int w = caca_utf8_to_utf32(l.c_str(), nullptr);
         if (w > anchoMax) anchoMax = w;
     }
 
     int altoArte = static_cast<int>(lineas.size());
-
-    // Coordenadas para centrar
     int x0 = (anchoLienzo - anchoMax) / 2;
     int y0 = (altoLienzo - altoArte) / 2;
     if (x0 < 0) x0 = 0;
@@ -31,7 +27,6 @@ static void dibujarCentrado(caca_canvas_t* cv, const std::vector<std::string>& l
 
 // Utilidad interna: espera hasta que se presione ESPACIO
 static void esperarEspacio(caca_display_t* dp, caca_canvas_t* cv) {
-    // Mensaje inferior
     int ancho = caca_get_canvas_width(cv);
     int alto  = caca_get_canvas_height(cv);
     const char* msg = "Presione ESPACIO para continuar...";
@@ -44,31 +39,42 @@ static void esperarEspacio(caca_display_t* dp, caca_canvas_t* cv) {
     while (true) {
         if (caca_get_event(dp, CACA_EVENT_KEY_PRESS, &ev, -1)) {
             int tecla = caca_get_event_key_ch(&ev);
-            if (tecla == ' ' || tecla == CACA_KEY_RETURN) break; // ESPACIO o Enter
+            if (tecla == ' ' || tecla == CACA_KEY_RETURN) break;
         }
     }
 }
 
 void PantallaCaca::mostrarBienvenida() {
-    caca_canvas_t* cv = nullptr;
     caca_display_t* dp = caca_create_display(nullptr);
     if (!dp) return;
-    cv = caca_get_canvas(dp);
+    caca_canvas_t* cv = caca_get_canvas(dp);
 
     caca_set_color_ansi(cv, CACA_LIGHTGREEN, CACA_BLACK);
     caca_clear_canvas(cv);
 
-    // --- Dibujo de prueba de bienvenida ---
     std::vector<std::string> arte = {
-        "  _____ _                 _       ",
-        " / ____(_)               | |      ",
-        "| (___  _ _ __ ___  _   _| | __ _ ",
-        " \\___ \\| | '_ ` _ \\| | | | |/ _` |",
-        " ____) | | | | | | | |_| | | (_| |",
-        "|_____/|_|_| |_| |_|\\__,_|_|\\__,_|",
+        "               .-''''''''''-.               ",
+        "             .'              '.             ",
+        "            /     _.-''-._     \\            ",
+        "           /     /        \\    \\           ",
+        "          /     |    .-.   |     \\          ",
+        "         /      |   (   )  |      \\         ",
+        "        |       |    '-'   |       |        ",
+        "        |        \\        /        |        ",
+        "         \\        '-....-'        /         ",
+        "          \\                      /          ",
+        "           '.                  .'           ",
+        "             '-.___________.-'             ",
+        "                    |  |                    ",
+        "            .-------'  '-------.            ",
+        "           /                    \\           ",
+        "          /      Proyecto        \\          ",
+        "         /________________________\\         ",
+        "         |  (O)    [|]    (O)     |         ",
+        "         |________________________|         ",
         "",
-        "   SIMULADOR DE MEMORIA Y RR",
-        "          Equipo 10"
+        "       S I M U L A D O R   S . O .          ",
+        "              Equipo 10                     "
     };
     dibujarCentrado(cv, arte);
     esperarEspacio(dp, cv);
@@ -77,7 +83,6 @@ void PantallaCaca::mostrarBienvenida() {
 }
 
 void PantallaCaca::mostrarDespedida() {
-    caca_canvas_t* dp_raw = nullptr;
     caca_display_t* dp = caca_create_display(nullptr);
     if (!dp) return;
     caca_canvas_t* cv = caca_get_canvas(dp);
@@ -85,16 +90,28 @@ void PantallaCaca::mostrarDespedida() {
     caca_set_color_ansi(cv, CACA_LIGHTCYAN, CACA_BLACK);
     caca_clear_canvas(cv);
 
-    // --- Dibujo de prueba de despedida ---
     std::vector<std::string> arte = {
-        "  ____                 _                 ",
-        " / ___| _ __ __ _  ___| |_   _ _ __ ___  ",
-        "| |  _ | '__/ _` |/ __| | | | | '__/ _ \\ ",
-        "| |_| || | | (_| | (__| | |_| | | |  __/ ",
-        " \\____||_|  \\__,_|\\___|_|\\__,_|_|  \\___| ",
+        "               .-''''''''''-.               ",
+        "             .'              '.             ",
+        "            /                  \\            ",
+        "           /                    \\          ",
+        "          /                      \\         ",
+        "         /                        \\        ",
+        "        |       Fin de la          |        ",
+        "        |       simulacion         |        ",
+        "         \\                        /         ",
+        "          \\                      /          ",
+        "           '.                  .'           ",
+        "             '-.___________.-'             ",
+        "                    |  |                    ",
+        "            .-------'  '-------.            ",
+        "           /                    \\           ",
+        "          /      Gracias :3      \\          ",
+        "         /________________________\\         ",
+        "         |  (O)    [X]    (O)     |         ",
+        "         |________________________|         ",
         "",
-        "   Gracias por usar el simulador",
-        "            Equipo 10"
+        "           ¡Vuelve pronto!                  "
     };
     dibujarCentrado(cv, arte);
     esperarEspacio(dp, cv);

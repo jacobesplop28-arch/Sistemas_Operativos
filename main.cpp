@@ -1,6 +1,7 @@
+
 #include "Simulador.h"
 #include "InterfazConsola.h"
-#include "PantallaCaca.h"
+#include "Portada.h"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -8,17 +9,16 @@
 int main() {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
-    PantallaCaca::mostrarBienvenida();
+    mostrarPortada(); 
 
     Configuracion cfg = InterfazConsola::pedirConfiguracion();
-
     Simulador sim(cfg);
     sim.iniciar();
 
-    PantallaCaca::mostrarDespedida();
-
-    std::cout << std::endl << "Presione Enter para cerrar...";
+    std::cout << std::endl << "Presione Enter para ver la pantalla final...";
     std::cin.ignore();
     std::cin.get();
+
+    mostrarSalida();
     return 0;
 }

@@ -2,7 +2,7 @@
 #include "raylib.h"
 
 // ---------------------------------------------------------------------------
-//  Elementos compartidos entre la portada y la pantalla de salida
+//  Elementos de la portada
 // ---------------------------------------------------------------------------
 
 // Dibuja un Beatle en pose de caminata. 'sentido' (+1 o -1) decide que pierna va adelante.
@@ -33,16 +33,16 @@ static void DibujarBeatle(float x, float yBase, int sentido,
 
 // Los cuatro Beatles en el orden de la caratula: John, Ringo, Paul, George.
 // 'xJohn' es la posicion de John; los demas van separados 100 px.
-static void DibujarGrupo(float xJohn, float yBase, bool silueta) {
-    Color piel = silueta ? BLACK : Color{235, 190, 160, 255};
+static void DibujarGrupo(float xJohn, float yBase) {
+    Color piel = Color{235, 190, 160, 255};
 
-    Color cJohn   = silueta ? BLACK : RAYWHITE;                 // traje blanco
-    Color cRingo  = BLACK;                                       // traje negro
-    Color cPaul   = silueta ? BLACK : Color{30, 40, 90, 255};    // traje azul oscuro
-    Color cGeorge = silueta ? BLACK : Color{80, 110, 160, 255};  // mezclilla
+    Color cJohn   = RAYWHITE;                  // traje blanco
+    Color cRingo  = BLACK;                     // traje negro
+    Color cPaul   = Color{30, 40, 90, 255};    // traje azul oscuro
+    Color cGeorge = Color{80, 110, 160, 255};  // mezclilla
 
-    Color pJohn   = silueta ? BLACK : Color{90, 60, 40, 255};
-    Color pOtros  = silueta ? BLACK : Color{60, 40, 30, 255};
+    Color pJohn   = Color{90, 60, 40, 255};
+    Color pOtros  = Color{60, 40, 30, 255};
 
     DibujarBeatle(xJohn,         yBase,  1, cJohn,   pJohn,  piel, false, true);
     DibujarBeatle(xJohn + 100.f, yBase,  1, cRingo,  pOtros, piel, false, false);
@@ -79,13 +79,6 @@ static void DibujarCalle(Color pasto, Color acera, Color asfalto, Color rayas) {
     }
 }
 
-// Texto centrado con sombra
-static void TextoCentrado(const char* texto, int y, int tam, Color color, Color sombra) {
-    int x = (800 - MeasureText(texto, tam)) / 2;
-    DrawText(texto, x + 2, y + 2, tam, sombra);
-    DrawText(texto, x, y, tam, color);
-}
-
 // ---------------------------------------------------------------------------
 //  Portada: caratula de Abbey Road (los Beatles cruzan la calle)
 // ---------------------------------------------------------------------------
@@ -109,7 +102,7 @@ void mostrarPortada() {
         DibujarCalle(Color{60, 120, 60, 255}, LIGHTGRAY, DARKGRAY, RAYWHITE);
         DibujarEscarabajo(30, 352, RAYWHITE);
 
-        DibujarGrupo(250.0f, 450, false);
+        DibujarGrupo(250.0f, 450);
 
         // Titulo
         DrawText("SIMULADOR DE MEMORIA Y ROUND ROBIN", 42, 42, 30, BLACK);
@@ -120,55 +113,6 @@ void mostrarPortada() {
 
         // Mensaje sobre la acera inferior
         const char* msg = "Presiona ENTER para comenzar";
-        DrawText(msg, (800 - MeasureText(msg, 20)) / 2, 581, 20, BLACK);
-
-        EndDrawing();
-    }
-    CloseWindow();
-}
-
-// ---------------------------------------------------------------------------
-//  Pantalla de salida: atardecer, los Beatles en silueta y "THE END"
-//  (el titulo de la ultima cancion del album)
-// ---------------------------------------------------------------------------
-void mostrarSalida() {
-    InitWindow(800, 600, "Simulador SO - Equipo 10");
-    SetTargetFPS(60);
-
-    while (!WindowShouldClose() && !IsKeyPressed(KEY_ENTER)) {
-        BeginDrawing();
-
-        // Cielo al atardecer
-        DrawRectangleGradientV(0, 0, 800, 300, Color{20, 24, 52, 255}, Color{245, 150, 90, 255});
-
-        // Estrellas fijas
-        for (int i = 0; i < 40; i++) {
-            int ex = (i * 137) % 800;
-            int ey = (i * 53) % 160;
-            DrawCircle(ex, ey, 1.5f, Color{255, 255, 255, 220});
-        }
-
-        // Arboles en sombra
-        Color hojas = Color{15, 40, 25, 255};
-        DibujarArbol(120, 310, hojas);
-        DibujarArbol(300, 305, hojas);
-        DibujarArbol(470, 310, hojas);
-        DibujarArbol(660, 305, hojas);
-
-        DibujarCalle(Color{20, 45, 30, 255}, Color{120, 120, 125, 255},
-                     Color{40, 40, 48, 255}, Color{200, 200, 190, 255});
-
-        DibujarEscarabajo(30, 352, Color{180, 180, 185, 255});
-
-        // Los Beatles en silueta
-        DibujarGrupo(250.0f, 450, true);
-
-        // Texto final
-        TextoCentrado("THE END", 60, 90, RAYWHITE, BLACK);
-        TextoCentrado("Gracias por usar el simulador", 175, 24, RAYWHITE, BLACK);
-        TextoCentrado("Equipo 10  -  Simulador de Memoria y Round Robin", 208, 16, RAYWHITE, BLACK);
-
-        const char* msg = "Presiona ENTER para salir";
         DrawText(msg, (800 - MeasureText(msg, 20)) / 2, 581, 20, BLACK);
 
         EndDrawing();

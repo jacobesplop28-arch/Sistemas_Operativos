@@ -1,6 +1,6 @@
 CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -O2
-SRC      = main.cpp Simulador.cpp GestorMemoria.cpp PlanificadorRR.cpp Estadisticas.cpp InterfazConsola.cpp InterfazRaylib.cpp Portada.cpp
+SRC      = main.cpp Simulador.cpp GestorMemoria.cpp PlanificadorRR.cpp Estadisticas.cpp InterfazConsola.cpp InterfazRaylib.cpp MenuConfig.cpp Portada.cpp
 
 # Rutas de raylib (se pueden cambiar desde la terminal sin editar este archivo):
 #   mingw32-make RAYLIB_INC=C:/raylib/include RAYLIB_LIB=C:/raylib/lib

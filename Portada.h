@@ -1,7 +1,6 @@
 #ifndef PORTADA_H
 #define PORTADA_H
 
-void mostrarPortada();
-void mostrarSalida();
+void mostrarPortada();   // Portada inspirada en la caratula de Abbey Road
 
 #endif

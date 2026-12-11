@@ -1,4 +1,3 @@
-
 #ifndef PLANIFICADOR_RR_H
 #define PLANIFICADOR_RR_H
 
@@ -6,7 +5,7 @@
 #include <deque>
 #include <string>
 
-class PlanificadorRR{
+class PlanificadorRR {
 private:
     std::deque<Bloque> colaListos;
     Bloque procesoEnEspera;
@@ -15,8 +14,8 @@ private:
     int cuantoMaxProceso;
 
 public:
-    PlanificadorRR(int _tamMax,int _cuantoMax);
-
+    PlanificadorRR(int _tamMax, int _cuantoMax);
+    const std::deque<Bloque>& getCola() const { return colaListos; }
     void generarNuevoProcesoEnEspera();
     Bloque getProcesoEnEspera() const;
     void confirmarEntradaAMemoria();

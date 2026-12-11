@@ -1,24 +1,22 @@
 #include "Simulador.h"
 #include "InterfazConsola.h"
-#include "PantallaCaca.h"
+#include "InterfazRaylib.h"
+#include "Portada.h"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <limits>
+using namespace std;
 
 int main() {
-    std::srand(static_cast<unsigned int>(std::time(nullptr)));
-
-    PantallaCaca::mostrarBienvenida();
-
+    srand(static_cast<unsigned int>(time(nullptr)));
+    mostrarPortada();
     Configuracion cfg = InterfazConsola::pedirConfiguracion();
-
     Simulador sim(cfg);
-    sim.iniciar();
-
-    PantallaCaca::mostrarDespedida();
-
-    std::cout << std::endl << "Presione Enter para cerrar...";
-    std::cin.ignore();
-    std::cin.get();
+    InterfazRaylib::ejecutar(sim);
+    cout << "\nPresione Enter para ver la pantalla final...";
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.get();
+    mostrarSalida();
     return 0;
 }

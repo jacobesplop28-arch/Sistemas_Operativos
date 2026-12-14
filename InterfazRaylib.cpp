@@ -413,9 +413,11 @@ void dibujarHist(const std::deque<FilaHist>& hist) {
 }
 
 void caraB(const Estadisticas& st) {
+    // Primero se dibuja y las teclas se leen despues de EndDrawing(). Asi la Q que
+    // cerro la simulacion (aun "recien presionada" en este frame) no cierra tambien
+    // esta pantalla antes de mostrarla.
+    const double inicio = GetTime();
     while (!WindowShouldClose()) {
-        if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE) ||
-            IsKeyPressed(KEY_Q) || IsKeyPressed(KEY_ESCAPE)) break;
         BeginDrawing();
         ClearBackground(CFONDO);
         DrawCircleV({W / 2.0f, 230.0f}, 140.0f, Color{12, 12, 14, 255});
@@ -432,6 +434,9 @@ void caraB(const Estadisticas& st) {
                     {W / 2.0f, 585.0f}, 22, LIGHTGRAY);
         txtCentrado("Presione ENTER para cerrar", {W / 2.0f, 680.0f}, 16, GRAY);
         EndDrawing();
+        if (GetTime() - inicio > 0.3 &&
+            (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE) ||
+             IsKeyPressed(KEY_Q) || IsKeyPressed(KEY_ESCAPE))) break;
     }
 }
 }
